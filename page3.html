@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>2+ Years Together ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff7eb3,#8e7dff);
+overflow:hidden;
+padding:20px;
+position:relative;
+}
+
+.card{
+width:100%;
+max-width:500px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+border-radius:30px;
+padding:30px;
+text-align:center;
+color:white;
+box-shadow:0 8px 30px rgba(0,0,0,0.25);
+z-index:2;
+animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.heart-main{
+font-size:70px;
+animation:beat 1s infinite;
+}
+
+@keyframes beat{
+0%,100%{
+transform:scale(1);
+}
+50%{
+transform:scale(1.2);
+}
+}
+
+h1{
+margin-top:10px;
+font-size:2rem;
+}
+
+.years{
+margin-top:15px;
+font-size:2.5rem;
+font-weight:700;
+color:#fff;
+}
+
+.message{
+margin-top:20px;
+line-height:1.8;
+font-size:16px;
+}
+
+.daysBox{
+margin-top:25px;
+padding:15px;
+background:rgba(255,255,255,0.15);
+border-radius:20px;
+font-size:1.4rem;
+font-weight:700;
+}
+
+.quote{
+margin-top:20px;
+font-size:15px;
+font-style:italic;
+}
+
+.buttons{
+display:flex;
+justify-content:space-between;
+margin-top:30px;
+}
+
+.btn{
+text-decoration:none;
+background:white;
+color:#ff4fa6;
+padding:12px 25px;
+border-radius:30px;
+font-weight:700;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+font-size:25px;
+animation:floatUp linear infinite;
+opacity:0.7;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0);
+opacity:0;
+}
+100%{
+transform:translateY(-120vh);
+opacity:1;
+}
+}
+
+@media(max-width:480px){
+
+.card{
+padding:25px;
+}
+
+h1{
+font-size:1.6rem;
+}
+
+.years{
+font-size:2rem;
+}
+
+.message{
+font-size:14px;
+}
+
+.daysBox{
+font-size:1.2rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="heart-main">❤️</div>
+
+<h1>Our Beautiful Journey</h1>
+
+<div class="years">
+💞 More Than 2 Years 💞
+</div>
+
+<div class="message">
+
+Madamji ❤️,<br><br>
+
+More than 2 years ago, our beautiful story began. 🌹<br>
+
+Since then every day has become brighter because of you. ✨<br>
+
+Every smile of yours makes my heart happy. 😊<br>
+
+Every moment with you becomes a memory I treasure forever. 💖<br>
+
+You are my peace, my happiness, my comfort and my favorite person. 🥰<br>
+
+Thank you for staying with me through everything. ❤️<br>
+
+I promise to keep loving you, caring for you and making you smile forever. 🌷
+
+</div>
+
+<div class="daysBox" id="daysCounter">
+💖 Loading Love Days...
+</div>
+
+<div class="quote">
+"Kuchupuchu💕 + Madamji ❤️ = Forever ♾️"
+</div>
+
+<div class="buttons">
+
+<a href="page2.html" class="btn">
+⬅ Previous
+</a>
+
+<a href="page4.html" class="btn">
+Next ➡
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+// SET YOUR REAL RELATIONSHIP DATE HERE
+const loveDate = new Date("2023-01-01");
+
+function updateLoveDays(){
+
+const today = new Date();
+
+const diff = today - loveDate;
+
+const days = Math.floor(diff/(1000*60*60*24));
+
+document.getElementById("daysCounter").innerHTML =
+`💖 ${days} Days Of Loving My Madamji 💖`;
+
+}
+
+updateLoveDays();
+setInterval(updateLoveDays,1000);
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(Math.random()*20+15)+"px";
+
+heart.style.animationDuration=(Math.random()*5+5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},10000);
+
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>

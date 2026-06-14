@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Madamji ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff6ec4,#7873f5);
+overflow:hidden;
+padding:20px;
+position:relative;
+}
+
+.card{
+width:100%;
+max-width:700px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+border-radius:30px;
+padding:35px;
+text-align:center;
+color:white;
+box-shadow:0 8px 35px rgba(0,0,0,0.25);
+z-index:2;
+animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+h1{
+font-size:2.5rem;
+margin-bottom:15px;
+}
+
+.cake{
+font-size:80px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-15px);
+}
+}
+
+.message{
+margin-top:20px;
+line-height:1.9;
+font-size:17px;
+}
+
+.final{
+margin-top:25px;
+font-size:1.6rem;
+font-weight:700;
+}
+
+.btns{
+margin-top:30px;
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:12px 25px;
+background:white;
+color:#ff4fa6;
+text-decoration:none;
+border-radius:30px;
+font-weight:700;
+}
+
+.heart,
+.flower{
+position:absolute;
+pointer-events:none;
+}
+
+.heart{
+bottom:-50px;
+font-size:22px;
+animation:heartUp linear infinite;
+}
+
+.flower{
+top:-50px;
+font-size:25px;
+animation:flowerDown linear infinite;
+}
+
+@keyframes heartUp{
+0%{
+transform:translateY(0);
+opacity:0;
+}
+100%{
+transform:translateY(-120vh);
+opacity:1;
+}
+}
+
+@keyframes flowerDown{
+0%{
+transform:translateY(-100px) rotate(0deg);
+}
+100%{
+transform:translateY(120vh) rotate(360deg);
+}
+}
+
+@media(max-width:480px){
+
+h1{
+font-size:1.8rem;
+}
+
+.message{
+font-size:15px;
+}
+
+.final{
+font-size:1.2rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="cake">🎂</div>
+
+<h1>Happy Birthday Madamji ❤️</h1>
+
+<div class="message">
+
+🌷 My Dearest Alishaa 🌷<br><br>
+
+Today is all about celebrating the most special person in my life. 💖<br>
+
+Thank you for every smile, every laugh, every memory and every beautiful moment we have shared together. 🥰<br>
+
+More than 2 years have passed, but my love for you keeps growing every single day. ❤️<br>
+
+You are my happiness, my comfort, my peace and my favorite person forever. 🌹<br>
+
+I pray that your life is filled with success, happiness, love and endless blessings. ✨<br>
+
+May your smile always shine brighter than the stars. ⭐<br>
+
+May all your dreams come true. 🌈<br><br>
+
+With all my heart... ❤️<br>
+
+Your Kuchupuchu💕 😘
+
+</div>
+
+<div class="final">
+
+🎂❤️ Once Again Happy Birthday ❤️🎂<br><br>
+
+💖 Louuuu Uhhh Sooo Much Alishaa 😘🌹❤️✨
+
+</div>
+
+<div class="btns">
+
+<a href="page6.html" class="btn">
+⬅ Previous
+</a>
+
+<a href="#" onclick="shareWhatsApp()" class="btn">
+📲 Share
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+function startConfetti(){
+
+confetti({
+particleCount:300,
+spread:180,
+origin:{y:0.6}
+});
+
+}
+
+setInterval(startConfetti,4000);
+
+startConfetti();
+
+function shareWhatsApp(){
+
+let text =
+"❤️ Happy Birthday Madamji ❤️ 🎂✨\\n\\nFrom Your Kuchupuchu💕";
+
+window.open(
+"https://wa.me/?text=" + encodeURIComponent(text),
+"_blank"
+);
+
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(Math.random()*20+15)+"px";
+
+heart.style.animationDuration=(Math.random()*5+5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},10000);
+
+}
+
+setInterval(createHeart,250);
+
+function createFlower(){
+
+const flower=document.createElement("div");
+
+flower.classList.add("flower");
+
+flower.innerHTML=Math.random()>0.5 ? "🌹" : "🌷";
+
+flower.style.left=Math.random()*100+"vw";
+
+flower.style.animationDuration=(Math.random()*5+5)+"s";
+
+document.body.appendChild(flower);
+
+setTimeout(()=>{
+flower.remove();
+},10000);
+
+}
+
+setInterval(createFlower,350);
+
+</script>
+
+</body>
+</html>

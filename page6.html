@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Secret Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff7eb3,#8e7dff);
+overflow:hidden;
+padding:20px;
+position:relative;
+}
+
+.card{
+width:100%;
+max-width:550px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:30px;
+text-align:center;
+color:white;
+box-shadow:0 8px 30px rgba(0,0,0,0.2);
+z-index:2;
+}
+
+.secretHeart{
+font-size:100px;
+cursor:pointer;
+animation:beat 1s infinite;
+}
+
+@keyframes beat{
+0%,100%{
+transform:scale(1);
+}
+50%{
+transform:scale(1.15);
+}
+}
+
+.popup{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:90%;
+max-width:500px;
+background:white;
+padding:25px;
+border-radius:25px;
+color:#ff4fa6;
+text-align:center;
+box-shadow:0 0 30px rgba(0,0,0,0.3);
+z-index:999;
+}
+
+.popup button{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:#ff4fa6;
+color:white;
+cursor:pointer;
+}
+
+.buttons{
+display:flex;
+justify-content:space-between;
+margin-top:25px;
+}
+
+.btn{
+background:white;
+color:#ff4fa6;
+padding:12px 25px;
+border-radius:30px;
+text-decoration:none;
+font-weight:700;
+}
+
+.floating{
+position:absolute;
+bottom:-50px;
+font-size:24px;
+animation:up linear infinite;
+}
+
+@keyframes up{
+0%{
+transform:translateY(0);
+opacity:0;
+}
+100%{
+transform:translateY(-120vh);
+opacity:1;
+}
+}
+
+.flower{
+position:absolute;
+top:-50px;
+font-size:25px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px) rotate(0deg);
+}
+100%{
+transform:translateY(120vh) rotate(360deg);
+}
+}
+
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<h1>❤️ Secret Heart ❤️</h1>
+
+<p>Click the heart 5 times to unlock a secret message 🥰</p>
+
+<br>
+
+<div class="secretHeart" onclick="unlockSecret()">
+❤️
+</div>
+
+<p id="countText">Clicks: 0 / 5</p>
+
+<div class="buttons">
+
+<a href="page5.html" class="btn">⬅ Previous</a>
+
+<a href="page7.html" class="btn">Next ➡</a>
+
+</div>
+
+</div>
+
+<div class="popup" id="popup">
+
+<h2>💌 Secret Love Letter 💌</h2>
+
+<p>
+
+My Sweet Madamji ❤️🌷<br><br>
+
+You are the reason behind my smile. 😊<br>
+You are the happiness of my life. 💖<br>
+You are my favorite notification. 📱❤️<br>
+You are my peace after every difficult day. 🌹<br><br>
+
+Thank you for loving me. 🥰<br>
+Thank you for staying beside me. 🤗<br>
+Thank you for making every moment beautiful. ✨<br><br>
+
+Forever yours,<br>
+❤️ Kuchupuchu💕 ❤️
+
+</p>
+
+<button onclick="closePopup()">
+Close 💖
+</button>
+
+</div>
+
+<script>
+
+let clicks = 0;
+
+function unlockSecret(){
+
+clicks++;
+
+document.getElementById("countText").innerHTML =
+"Clicks: " + clicks + " / 5";
+
+if(clicks === 5){
+
+document.getElementById("popup").style.display = "block";
+
+}
+
+}
+
+function closePopup(){
+
+document.getElementById("popup").style.display = "none";
+
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("floating");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(Math.random()*20+15)+"px";
+
+heart.style.animationDuration=(Math.random()*5+5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},10000);
+
+}
+
+setInterval(createHeart,300);
+
+function createFlower(){
+
+const flower=document.createElement("div");
+
+flower.classList.add("flower");
+
+flower.innerHTML=Math.random()>0.5 ? "🌹" : "🌷";
+
+flower.style.left=Math.random()*100+"vw";
+
+flower.style.animationDuration=(Math.random()*5+5)+"s";
+
+document.body.appendChild(flower);
+
+setTimeout(()=>{
+flower.remove();
+},10000);
+
+}
+
+setInterval(createFlower,400);
+
+</script>
+
+</body>
+</html>

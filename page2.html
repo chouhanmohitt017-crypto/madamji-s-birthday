@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Love Letter 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+background:linear-gradient(135deg,#ff8bd6,#8e7dff);
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+padding:20px;
+}
+
+.card{
+width:100%;
+max-width:700px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+padding:25px;
+border-radius:25px;
+box-shadow:0 8px 30px rgba(0,0,0,0.2);
+color:white;
+text-align:center;
+position:relative;
+z-index:2;
+}
+
+h1{
+margin-bottom:20px;
+}
+
+.note{
+text-align:left;
+line-height:1.8;
+font-size:15px;
+}
+
+.buttons{
+margin-top:25px;
+display:flex;
+justify-content:space-between;
+}
+
+.btn{
+padding:12px 25px;
+background:white;
+color:#ff4da6;
+text-decoration:none;
+border-radius:30px;
+font-weight:bold;
+}
+
+.flower{
+position:absolute;
+top:-50px;
+font-size:25px;
+animation:fall linear infinite;
+opacity:0.8;
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-100px) rotate(0deg);
+}
+
+100%{
+transform:translateY(110vh) rotate(360deg);
+}
+
+}
+
+@media(max-width:600px){
+
+.note{
+font-size:14px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>💌 For My Madamji 💌</h1>
+
+<div class="note">
+
+🌷 My Dearest Madamji ❤️<br><br>
+
+Today is not just your birthday, it is the day my favorite person came into this world. 🥰<br><br>
+
+You are the most beautiful part of my life. 💖<br>
+
+Your smile makes my day brighter. ✨<br>
+
+Your voice gives peace to my heart. ❤️<br>
+
+Your love makes me feel lucky every day. 🌹<br>
+
+Thank you for always caring for me. 🤗<br>
+
+Thank you for always supporting me. 💕<br>
+
+Thank you for making my life colorful. 🌈<br>
+
+You are my happiness. 😊<br>
+
+You are my comfort zone. 🥹<br>
+
+You are my safe place. ❤️<br>
+
+You are my biggest blessing. 🌷<br>
+
+Every moment with you becomes special. ✨<br>
+
+Every memory with you is precious. 💎<br>
+
+I wish all your dreams come true. 🌟<br>
+
+I wish your smile never fades. 💖<br>
+
+I wish your life is filled with happiness and success. 🎉<br>
+
+Always stay happy, healthy and beautiful. 🥰<br>
+
+Thank you for being my girlfriend and my favorite person. ❤️<br>
+
+I am truly lucky to have you in my life. 🌹<br>
+
+With lots of love from your Kuchupuchu💕 😘<br><br>
+
+🎂❤️ Once Again Happy Birthday 🎂❤️<br>
+
+💖 Louuuu Uhhh Sooo Much Alishaa 😘🌹❤️✨
+
+</div>
+
+<div class="buttons">
+
+<a href="index.html" class="btn">⬅ Previous</a>
+
+<a href="page3.html" class="btn">Next ➡</a>
+
+</div>
+
+</div>
+
+<script>
+
+function createFlower(){
+
+const flower=document.createElement("div");
+
+flower.classList.add("flower");
+
+flower.innerHTML=Math.random()>0.5 ? "🌹" : "🌷";
+
+flower.style.left=Math.random()*100+"vw";
+
+flower.style.animationDuration=(Math.random()*5+5)+"s";
+
+document.body.appendChild(flower);
+
+setTimeout(()=>{
+flower.remove();
+},10000);
+
+}
+
+setInterval(createFlower,300);
+
+</script>
+
+</body>
+</html>
